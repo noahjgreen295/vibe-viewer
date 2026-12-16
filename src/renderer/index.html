@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-eval' https://maps.googleapis.com https://maps.gstatic.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https:; frame-src https://www.google.com; worker-src blob:">
+  <title>Vibe Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <div class="slot" id="slotA"></div>
+    <div class="slot" id="slotB"></div>
+    <div id="empty" class="empty hidden">
+      <div class="empty-card">
+        <h1>Vibe Viewer</h1>
+        <p id="emptyMsg">Loading your places…</p>
+        <button id="emptyAction" class="pill hidden"></button>
+      </div>
+    </div>
+  </main>
+
+  <header id="caption" class="chrome">
+    <div id="capTitle"></div>
+    <div id="capFolder"></div>
+  </header>
+
+  <div id="progress" class="chrome"><div id="progressBar"></div></div>
+
+  <nav id="controls" class="chrome">
+    <button id="btnPlay" class="icon-btn primary" title="Play / Pause (Space)">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <button id="btnRestart" class="icon-btn" title="Restart (Home)">
+      <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5.5v13L9.5 12z"/></svg>
+    </button>
+    <button id="btnShuffle" class="icon-btn toggle" title="Shuffle (S)">
+      <svg viewBox="0 0 24 24"><path d="M16 4l4 4-4 4V9h-2.2l-6 8H4v-2h2.8l6-8H16zM4 7h3.8l2 2.7-1.2 1.6L6.8 9H4zm12 8v-3l4 4-4 4v-3h-3.2l-2-2.7 1.2-1.6 1.8 2.3z"/></svg>
+    </button>
+    <button id="btnReload" class="icon-btn" title="Reload bookmarks (Ctrl+R)">
+      <svg viewBox="0 0 24 24"><path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z"/></svg>
+    </button>
+
+    <span class="sep"></span>
+
+    <label class="field" title="Seconds per scene">
+      <input id="interval" type="number" min="1" max="3600" step="0.5" value="3">
+      <span>sec</span>
+    </label>
+
+    <label class="switch" title="Slowly pan each scene (P)">
+      <input id="pan" type="checkbox">
+      <span class="track"><span class="knob"></span></span>
+      <span>Pan</span>
+    </label>
+
+    <span class="sep"></span>
+
+    <span id="counter" class="counter">0 / 0</span>
+    <button id="btnSettings" class="icon-btn" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label>Google Maps API key
+        <input id="setKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      </label>
+      <label>Street View source
+        <select id="setSource">
+          <option value="hybrid">Free embed, clean view when panning</option>
+          <option value="embed">Always free embed</option>
+          <option value="clean">Always clean view (billed)</option>
+        </select>
+      </label>
+      <label>Bookmark folder name
+        <input id="setFolder" type="text" spellcheck="false">
+      </label>
+      <label>Chrome Bookmarks file <small>(blank = default profile)</small>
+        <input id="setFile" type="text" spellcheck="false">
+      </label>
+      <p id="usage" class="muted"></p>
+      <div class="row">
+        <button value="cancel" class="pill ghost">Cancel</button>
+        <button id="saveSettings" value="save" class="pill">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

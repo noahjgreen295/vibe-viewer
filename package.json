@@ -1,0 +1,24 @@
+{
+  "name": "vibe-viewer",
+  "productName": "Vibe Viewer",
+  "version": "0.1.0",
+  "description": "Cycles through Google Street View scenes from your Chrome bookmarks",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/bookmarks.test.js",
+    "dist": "electron-builder --win portable nsis --x64"
+  },
+  "build": {
+    "appId": "com.vibeviewer.app",
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": true, "artifactName": "VibeViewer-Setup-${version}.exe" },
+    "portable": { "artifactName": "VibeViewer-${version}-portable.exe" }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
